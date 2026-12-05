@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>離散数学アトラス — 論理・集合・数え上げ・グラフ・数論と暗号・計算量を動く図解で学ぶ</title>
+  <meta
+    name="description"
+    content="命題論理・証明技法・集合と二項関係・組み合わせ論・グラフ理論・初等整数論とRSA暗号・有限オートマトンと計算量まで、離散数学の全体系を10種のインタラクティブ実験室とクイズ・用語辞典で体系的に学べる無料解説Webサイト。"
+  />
+  <link rel="canonical" href="https://pg-darksan.github.io/discrete-math/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="離散数学アトラス — 触れて腹落ちする離散数学の総合解説" />
+  <meta
+    property="og:description"
+    content="真理値表・ベン図・二項関係・パスカルの三角形・ダイクストラ法＆クルスカル法・RSA暗号・DFAオートマトンまで、ブラウザ上で動かしながら学べる離散数学ガイド。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/discrete-math/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "離散数学アトラス (Discrete Math Atlas)",
+      "url": "https://pg-darksan.github.io/discrete-math/",
+      "inLanguage": "ja",
+      "description": "論理・集合・関係・数え上げ・グラフ理論・整数論と暗号・オートマトンと計算量をインタラクティブに学べる離散数学の総合解説サイト。"
+    }
+  </script>
+</head>
+<body id="top">
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">離散数学アトラス</span>
+          <span class="brand-sub">Discrete Math Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#logic">論理・証明</a>
+        <a class="nav-link" href="#sets">集合・関係</a>
+        <a class="nav-link" href="#combinatorics">数え上げ</a>
+        <a class="nav-link" href="#graphs">グラフ理論</a>
+        <a class="nav-link" href="#number-theory">数論・暗号</a>
+        <a class="nav-link" href="#automata">計算理論</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞典</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <svg class="vc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="ダークモードに切替">
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="モバイルナビゲーション">
+    <div class="mobile-nav-grid">
+      <a class="nav-link" href="#logic">01. 論理と証明</a>
+      <a class="nav-link" href="#sets">02. 集合と二項関係</a>
+      <a class="nav-link" href="#combinatorics">03. 組み合わせ論</a>
+      <a class="nav-link" href="#graphs">04. グラフ理論</a>
+      <a class="nav-link" href="#number-theory">05. 整数論と暗号</a>
+      <a class="nav-link" href="#automata">06. 計算理論・DFA</a>
+      <a class="nav-link" href="#quiz-glossary">07. クイズ＆用語辞典</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">DISCRETE MATHEMATICS · INTERACTIVE ATLAS</p>
+          <h1 class="hero-title">連続ではなく、<br />“ひとつひとつ”を数え、<br />つなぎ、証明する数学。</h1>
+          <p class="hero-lead">
+            <strong>離散数学（Discrete Mathematics）</strong>は、滑らかな曲線や極限を扱う微分積分学とは対照的に、整数・真偽値・有限集合・ネットワーク・記号列といった「とびとびの対象」の構造と法則を解き明かす学問です。現代のアルゴリズム、データベース、公開鍵暗号、AI、論理回路のすべてが、この土台の上に築かれています。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#logic">第1章から体系的に学ぶ</a>
+            <a class="btn btn-secondary" href="#lab-graph">グラフ実験室を触ってみる</a>
+          </div>
+
+          <div class="hero-compare">
+            <div class="hero-compare-item">
+              <strong>連続数学（解析・微積分）</strong>
+              実数 ℝ の滑らかな変化・極限・微分・積分を扱う。物理現象や流体・軌道計算の言語。
+            </div>
+            <div class="hero-compare-item">
+              <strong>離散数学（論理・グラフ・数論）</strong>
+              整数 ℤ・真偽値 {0,1}・頂点と辺・有限ステップを扱う。コンピュータ科学と証明の言語。
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Graph Explorer -->
+        <aside class="hero-stage" aria-label="インタラクティブ・グラフ構造プレビュー">
+          <div class="hero-stage-head">
+            <span class="hero-stage-title">LIVE GRAPH EXPLORER</span>
+            <div class="hero-graph-presets" id="hero-graph-presets"></div>
+          </div>
+          <div class="hero-canvas-wrap">
+            <canvas id="hero-graph-canvas" aria-label="頂点をドラッグして探索できるグラフキャンバス"></canvas>
+            <span class="hero-canvas-hint">頂点をドラッグで移動・ホバーで次数 deg(v) を表示</span>
+          </div>
+          <div style="padding:10px 16px;font-size:0.81rem;color:var(--text-secondary);border-top:1px solid var(--border);background:var(--surface-subtle);" id="hero-graph-subtitle">
+            ピーターセングラフ
+          </div>
+          <div class="hero-stage-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-label">頂点数 |V|</span>
+              <span class="hero-stat-value" id="hero-stat-v">10</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">辺数 |E|</span>
+              <span class="hero-stat-value" id="hero-stat-e">15</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">次数和 Σdeg</span>
+              <span class="hero-stat-value" id="hero-stat-deg">30</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">彩色数 χ(G)</span>
+              <span class="hero-stat-value" id="hero-stat-chi">3</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Curriculum Roadmap Strip -->
+    <section class="roadmap-band" aria-label="離散数学の学習ロードマップ">
+      <div class="container">
+        <div class="roadmap-head">
+          <h2>離散数学を構成する 6 つの柱＋定着テスト</h2>
+          <p>すべての章に「その場で動かせる実験室」を内蔵しています。気になる分野から飛び込めます。</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card" href="#logic">
+            <span class="roadmap-num">CHAPTER 01</span>
+            <span class="roadmap-title">命題論理と証明技法</span>
+            <span class="roadmap-desc">真偽値・含意・ド・モルガン・対偶・背理法・数学的帰納法まで、厳密な推論の文法を身につける。</span>
+            <span class="roadmap-lab-tag">実験①：真理値表＆DNF評価器</span>
+          </a>
+          <a class="roadmap-card" href="#sets">
+            <span class="roadmap-num">CHAPTER 02</span>
+            <span class="roadmap-title">集合・写像・二項関係</span>
+            <span class="roadmap-desc">集合演算、単射・全射・無限の濃度、そしてデータを分類・整列する「同値関係」と「半順序」。</span>
+            <span class="roadmap-lab-tag">実験②③：ベン図＆関係行列チェッカー</span>
+          </a>
+          <a class="roadmap-card" href="#combinatorics">
+            <span class="roadmap-num">CHAPTER 03</span>
+            <span class="roadmap-title">組み合わせ論と数え上げ</span>
+            <span class="roadmap-desc">順列・組み合わせ・重複・鳩の巣原理・包除原理・二項定理・カタラン数で「何通りあるか」を見抜く。</span>
+            <span class="roadmap-lab-tag">実験④⑤：パスカル三角形＆数え上げ計算機</span>
+          </a>
+          <a class="roadmap-card" href="#graphs">
+            <span class="roadmap-num">CHAPTER 04</span>
+            <span class="roadmap-title">グラフ理論とネットワーク</span>
+            <span class="roadmap-desc">オイラー路、木、最小全域木、最短経路、平面グラフと四色定理。あらゆる「つながり」を数理モデル化。</span>
+            <span class="roadmap-lab-tag">実験⑥：BFS / DFS / Dijkstra / Kruskal ラボ</span>
+          </a>
+          <a class="roadmap-card" href="#number-theory">
+            <span class="roadmap-num">CHAPTER 05</span>
+            <span class="roadmap-title">初等整数論と現代暗号</span>
+            <span class="roadmap-desc">合同算術、拡張ユークリッド互除法、フェルマーの小定理から、インターネットを守る RSA 公開鍵暗号へ。</span>
+            <span class="roadmap-lab-tag">実験⑦⑧：互除法ステップ＆ミニRSA暗号</span>
+          </a>
+          <a class="roadmap-card" href="#automata">
+            <span class="roadmap-num">CHAPTER 06</span>
+            <span class="roadmap-title">オートマトンと計算量理論</span>
+            <span class="roadmap-desc">有限オートマトン (DFA)、チョムスキー階層、停止性問題、オーダー記法と P vs NP の境界を探る。</span>
+            <span class="roadmap-lab-tag">実験⑨⑩：DFAシミュレーター＆計算量グラフ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: PROPOSITIONAL LOGIC & PROOFS
+         ==================================================================== -->
+    <section class="chapter" id="logic">
+      <div class="container stack-lg">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · PROPOSITIONAL LOGIC &amp; PROOFS</p>
+          <h2 class="chapter-title">命題論理と証明技法：曖昧さをゼロにする思考の文法</h2>
+          <p class="chapter-intro">
+            数学の証明もプログラムの条件分岐も、根底にあるのは「真 (T) か偽 (F) かがはっきり定まる文＝<strong>命題</strong>」の組み立てです。まずは論理結合子の定義と、多くの学習者がつまずく「含意 P → Q」の正体を押さえましょう。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">6つの基本論理結合子</h3>
+                <p class="panel-sub">記号とプログラミング対応（真理値の基本ルール）</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>名称</th>
+                    <th class="is-center">数学記号</th>
+                    <th class="is-center">入力記法</th>
+                    <th>真 (T) になる条件</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>否定 (NOT)</strong></td>
+                    <td class="is-center mono">¬P</td>
+                    <td class="is-center mono">!P</td>
+                    <td>P が偽のとき真</td>
+                  </tr>
+                  <tr>
+                    <td><strong>論理積 (AND)</strong></td>
+                    <td class="is-center mono">P ∧ Q</td>
+                    <td class="is-center mono">P &amp;&amp; Q</td>
+                    <td>P と Q の<strong>両方</strong>が真</td>
+                  </tr>
+                  <tr>
+                    <td><strong>論理和 (OR)</strong></td>
+                    <td class="is-center mono">P ∨ Q</td>
+                    <td class="is-center mono">P || Q</td>
+                    <td><strong>少なくとも一方</strong>が真（両方真も含む）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>排他的論理和 (XOR)</strong></td>
+                    <td class="is-center mono">P ⊕ Q</td>
+                    <td class="is-center mono">P ^ Q</td>
+                    <td><strong>ちょうど一方だけ</strong>が真</td>
+                  </tr>
+                  <tr>
+                    <td><strong>含意 (IMPLIES)</strong></td>
+                    <td class="is-center mono">P → Q</td>
+                    <td class="is-center mono">P -&gt; Q</td>
+                    <td>「P が真かつ Q が偽」<strong>以外</strong>すべて真</td>
+                  </tr>
+                  <tr>
+                    <td><strong>同値 (IFF)</strong></td>
+                    <td class="is-center mono">P ↔ Q</td>
+                    <td class="is-center mono">P &lt;-&gt; Q</td>
+                    <td>P と Q の真偽が<strong>一致</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <h3 class="panel-title">なぜ「偽ならば何でも真（F → Q ≡ T）」なのか？</h3>
+              <p class="panel-sub">含意（ならば）を「約束が守られたか」で理解する</p>
+            </div>
+            <p style="font-size:0.91rem;color:var(--text-secondary);">
+              たとえば「<strong>雨が降ったら（P）、傘を貸す（Q）</strong>」という約束を考えます。この約束をあなたが破った（偽にした）と言えるのは、「雨が降った（P=T）のに、傘を貸さなかった（Q=F）」という<strong>ただ1つのケースだけ</strong>です。
+            </p>
+            <p style="font-size:0.91rem;color:var(--text-secondary);">
+              そもそも雨が降らなかった日（P=F）には、傘を貸しても貸さなくても「約束違反」にはなりません。だからこそ論理学では <code>P → Q</code> を <code>¬P ∨ Q</code> と同値に定義し、対偶 <code>¬Q → ¬P</code> や推論規則が破綻なく機能するように設計されています。
+            </p>
+            <div class="callout">
+              <strong>述語論理への拡張：</strong>変数 x を含む性質 P(x) に対し、<strong>全称量化子 ∀x P(x)</strong>（すべての x で成立）と <strong>存在量化子 ∃x P(x)</strong>（成り立つ x が少なくとも1つ存在）を導入すると、否定は <code>¬(∀x P(x)) ≡ ∃x ¬P(x)</code> のように綺麗に反転します。
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 1: Truth Table Generator -->
+        <div class="panel" id="lab-truth">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験①：真理値表ジェネレーター ＆ 論理式評価器</h3>
+              <p class="panel-sub">プリセットを選ぶか、自由に論理式を入力して恒真式（トートロジー）・主選言標準形 (DNF) を自動検証</p>
+            </div>
+          </div>
+
+          <div class="control-bar" id="logic-presets"></div>
+
+          <div class="logic-input-row">
+            <label class="sr-only" for="logic-expr-input">論理式を入力</label>
+            <input
+              type="text"
+              class="input-field mono"
+              id="logic-expr-input"
+              value="(P -> Q) <-> (!Q -> !P)"
+              placeholder="例: !(P && Q) <-> (!P || !Q)   記号: !, &&, ||, ^, ->, <->"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-primary" id="logic-eval-btn">真理値表を生成</button>
+          </div>
+
+          <div class="logic-status-row" id="logic-status-row"></div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;" id="logic-preset-note"></p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead id="truth-table-head"></thead>
+              <tbody id="truth-table-body"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:14px;">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:5px;">主選言標準形（Principal DNF：真になる行の和）</span>
+            <div class="formula-box" id="logic-dnf-output"></div>
+          </div>
+        </div>
+
+        <!-- 6 Proof Patterns -->
+        <div>
+          <h3 style="font-size:1.3rem;margin-bottom:14px;">離散数学で使い分ける 6 大証明テクニック</h3>
+          <div class="grid-3" id="proof-methods-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: SETS, FUNCTIONS & RELATIONS
+         ==================================================================== -->
+    <section class="chapter alt-band" id="sets">
+      <div class="container stack-lg">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · SETS, FUNCTIONS &amp; RELATIONS</p>
+          <h2 class="chapter-title">集合・写像・二項関係：データの構造と「大きさ」を定義する</h2>
+          <p class="chapter-intro">
+            離散数学のあらゆる対象は「集合（ものの集まり）」と、要素どうしを結ぶ「写像（関数）」および「二項関係」として厳密に定式化できます。データベースのテーブル（リレーショナルモデル）も、まさに集合と直積・関係そのものです。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="concept-card">
+            <h3>べき集合と直積</h3>
+            <div class="formula-box">|P(A)| = 2<sup>|A|</sup>　|A × B| = |A|·|B|</div>
+            <p>
+              集合 A の全部分集合を集めたものがべき集合 P(A)。各要素を「入れる／入れない」の2択で選ぶため 2<sup>n</sup> 個になり、n ビット列全体と1対1対応します。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>単射・全射・全単射</h3>
+            <div class="formula-box">単射（重複なし）＋ 全射（漏れなし）＝ 全単射</div>
+            <p>
+              写像 f: A → B が全単射（1対1対応）であるとき逆写像 f<sup>−1</sup> が存在します。有限集合では全単射の存在が「要素数が等しい」と同値であり、これが無限集合の「濃度」比較へ拡張されます。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>可算無限と非可算無限</h3>
+            <div class="formula-box">|ℕ| = |ℤ| = |ℚ| = ℵ₀ &lt; |ℝ| = 2<sup>ℵ₀</sup></div>
+            <p>
+              整数も分数（有理数）も自然数と1対1対応できる「可算無限」ですが、実数全体はカントールの<strong>対角線論法</strong>により番号付けが不可能な、より大きな「非可算無限」です。
+            </p>
+          </article>
+        </div>
+
+        <!-- Lab 2: Interactive 3-Set Venn Diagram -->
+        <div class="panel" id="lab-venn">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験②：インタラクティブ3集合ベン図 ＆ 集合演算ビジュアライザ</h3>
+              <p class="panel-sub">プリセット選択、または図の8領域を直接クリックしてオン／オフを切り替えられます</p>
+            </div>
+          </div>
+
+          <div class="control-bar" id="venn-presets"></div>
+
+          <div class="venn-layout">
+            <div class="canvas-frame" style="height:310px;">
+              <canvas id="venn-canvas" style="cursor:pointer;" aria-label="クリック可能な3集合ベン図"></canvas>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">対応する集合式</span>
+                <div class="formula-box" id="venn-expr-display">A ∪ B</div>
+              </div>
+              <div>
+                <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">選択されている代表要素（全体集合 U = {1..8}）</span>
+                <div class="formula-box" id="venn-elements-display">{ 1, 2, 4, 5, 6, 7 }</div>
+              </div>
+              <p style="font-size:0.89rem;color:var(--text-secondary);" id="venn-desc-display"></p>
+              <div class="callout">
+                <strong>3集合の包除原理：</strong><br />
+                <span class="mono">|A∪B∪C| = |A| + |B| + |C| − |A∩B| − |B∩C| − |C∩A| + |A∩B∩C|</span><br />
+                重なりを足しすぎた分を引き、引きすぎた中央（要素7）を最後に1回足し戻します。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3: Binary Relation Matrix & Digraph Checker -->
+        <div class="panel" id="lab-relation">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験③：二項関係チェッカー（隣接行列 × 有向グラフ）</h3>
+              <p class="panel-sub">集合 A = {1, 2, 3, 4} 上の関係 R ⊆ A × A をクリック編集し、反射・対称・反対称・推移と反例を即時判定</p>
+            </div>
+          </div>
+
+          <div class="control-bar" id="relation-presets"></div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:16px;" id="relation-preset-note"></p>
+
+          <div class="relation-layout">
+            <div>
+              <p style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;">関係行列 M<sub>R</sub>（行 a → 列 b をクリック切替）</p>
+              <div class="matrix-grid" id="relation-matrix"></div>
+              <div style="margin-top:14px;font-size:0.84rem;line-height:1.7;" id="relation-summary"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="canvas-frame" style="height:240px;">
+                <canvas id="relation-canvas" aria-label="二項関係の有向グラフ"></canvas>
+              </div>
+              <div class="relation-props-grid" id="relation-props"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="68"
+              height="68"
+              alt="HisatorNotebook 公式アイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">離散数学の証明ノート・PDF資料・講義動画・資格対策を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・ノート・PDF直接書き込み・Office / Markdown 編集・広告なしの集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）＆3大 AI CLI 連携・317資格試験対策を1つに統合したオールインワン・ワークスペース。基本情報・応用情報や数学の体系整理に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ ミニマップ</li>
+              <li>PDF ペン書込 / Office / Markdown</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI ＆ 317資格試験対策</li>
+              <li>2分割・4画面分割ワークスペース</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 03: COMBINATORICS & COUNTING
+         ==================================================================== -->
+    <section class="chapter" id="combinatorics">
+      <div class="container stack-lg">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · COMBINATORICS &amp; COUNTING</p>
+          <h2 class="chapter-title">組み合わせ論と数え上げ：「何通りあるか」を構造で解く</h2>
+          <p class="chapter-intro">
+            パスワードの総数、計算アルゴリズムの探索空間、確率の分母——離散数学の「数え上げ」は、全列挙できない天文学的な通り数を、対称性と漸化式によって一瞬で導き出す技術です。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="concept-card">
+            <h3>和の法則・積の法則</h3>
+            <div class="formula-box">排反な選択 → 足す ｜ 独立な連続選択 → 掛ける</div>
+            <p>
+              すべての数え上げの出発点。「A または B」で重なりがなければ |A| + |B|、「A を選んでから B を選ぶ」なら |A| × |B|。重なりがあるときは包除原理で調整します。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>二項定理と星と仕切り法</h3>
+            <div class="formula-box">(x + y)<sup>n</sup> = Σ<sub>k=0..n</sub> C(n, k) x<sup>n−k</sup>y<sup>k</sup></div>
+            <p>
+              (x + y) を n 回掛けたとき y を k 個選ぶ組み合わせが C(n, k)。また n 種類から重複を許して r 個選ぶ重複組み合わせは、r 個の○と n−1 本の仕切りの並べ方 C(n+r−1, r) に帰着します。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>カタラン数と漸化式</h3>
+            <div class="formula-box">C<sub>n</sub> = C(2n, n) / (n + 1)　(1, 1, 2, 5, 14, 42…)</div>
+            <p>
+              正しく閉じた n 組の括弧列、n 節点の二分木の形、凸 (n+2) 角形の三角形分割数——一見バラバラな問題がすべて同じカタラン数に従うのは、背後にある再帰構造（漸化式）が同型だからです。
+            </p>
+          </article>
+        </div>
+
+        <!-- Lab 4: Pascal's Triangle & Mod Fractal -->
+        <div class="panel" id="lab-pascal">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験④：パスカルの三角形 ＆ 剰余フラクタル探索器</h3>
+              <p class="panel-sub">セルをクリックしてパスカルの恒等式を確認。Mod 2 に切り替えるとシェルピンスキーの三角形が出現します</p>
+            </div>
+            <div style="min-width:210px;">
+              <div class="control-label">
+                <span>表示段数</span>
+                <span class="mono" id="pascal-rows-val">10 段</span>
+              </div>
+              <input type="range" class="range-field" id="pascal-rows-range" min="5" max="16" value="10" />
+            </div>
+          </div>
+
+          <div class="control-bar" id="pascal-mod-controls">
+            <button type="button" class="pill-btn is-active" data-mod="0">通常値（パスカル恒等式）</button>
+            <button type="button" class="pill-btn" data-mod="2">Mod 2（シェルピンスキー）</button>
+            <button type="button" class="pill-btn" data-mod="3">Mod 3 フラクタル</button>
+            <button type="button" class="pill-btn" data-mod="5">Mod 5 フラクタル</button>
+            <button type="button" class="pill-btn" data-mod="-1">フィボナッチ対角和</button>
+          </div>
+
+          <div class="pascal-stage" id="pascal-stage"></div>
+          <p style="margin-top:12px;font-size:0.87rem;color:var(--text-secondary);" id="pascal-selection-info"></p>
+        </div>
+
+        <!-- Lab 5: BigInt Counting & Birthday Paradox -->
+        <div class="grid-2" id="lab-counting">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">動く実験⑤A：5大数え上げ一括計算機 (BigInt)</h3>
+                <p class="panel-sub">区別・重複の有無による通り数の爆発的な違いを比較</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="control-group">
+                <label class="control-label" for="count-n-range">
+                  <span>対象の種類・個数 n</span>
+                  <span class="mono" id="count-n-val">8</span>
+                </label>
+                <input type="range" class="range-field" id="count-n-range" min="1" max="20" value="8" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="count-r-range">
+                  <span>選ぶ個数・箱数 r</span>
+                  <span class="mono" id="count-r-val">3</span>
+                </label>
+                <input type="range" class="range-field" id="count-r-range" min="0" max="15" value="3" />
+              </div>
+            </div>
+
+            <div class="stat-strip">
+              <div class="stat-tile">
+                <div class="stat-tile-label">順列 P(n, r)（順序あり・重複なし）</div>
+                <div class="stat-tile-value is-accent" id="res-perm">336</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-label">組み合わせ C(n, r)（順序なし・重複なし）</div>
+                <div class="stat-tile-value is-jade" id="res-comb">56</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-label">重複順列 n<sup>r</sup>（順序あり・重複あり）</div>
+                <div class="stat-tile-value" id="res-rep-perm">512</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-label">重複組み合わせ H(n, r)</div>
+                <div class="stat-tile-value is-warm" id="res-rep-comb">120</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-label">第2種スターリング数 S(n, r)（空なし分割）</div>
+                <div class="stat-tile-value" id="res-stirling">966</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">動く実験⑤B：鳩の巣原理 ＆ 誕生日のパラドックス</h3>
+                <p class="panel-sub">ペア数 C(k, 2) の2次的増加が直感を裏切る</p>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-bottom:12px;">
+              <label class="control-label" for="bday-k-range">
+                <span>集まった人数 k</span>
+                <span class="mono" id="bday-k-val">23 人</span>
+              </label>
+              <input type="range" class="range-field" id="bday-k-range" min="2" max="65" value="23" />
+            </div>
+
+            <div class="canvas-frame" style="height:185px;">
+              <canvas id="birthday-canvas" aria-label="誕生日一致確率の曲線グラフ"></canvas>
+            </div>
+
+            <div class="stat-strip">
+              <div class="stat-tile">
+                <div class="stat-tile-label">同じ誕生日の組がいる確率</div>
+                <div class="stat-tile-value is-warm" id="bday-prob-val">50.73%</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-label">比較されるペア総数 C(k, 2)</div>
+                <div class="stat-tile-value is-accent" id="bday-pairs-val">253 組</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 04: GRAPH THEORY & NETWORKS
+         ==================================================================== -->
+    <section class="chapter alt-band" id="graphs">
+      <div class="container stack-lg">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · GRAPH THEORY &amp; NETWORKS</p>
+          <h2 class="chapter-title">グラフ理論とネットワーク：あらゆる「つながり」を数学にする</h2>
+          <p class="chapter-intro">
+            1736年、オイラーが「ケーニヒスベルクの7つの橋」を一筆書きできるか解いた瞬間、グラフ理論は誕生しました。頂点（点）と辺（線）だけで、路線図・SNSの人間関係・インターネットのルーティング・タスク依存関係まで統一的に扱えます。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="concept-card">
+            <h3>握手補題とオイラー路</h3>
+            <div class="formula-box">Σ<sub>v∈V</sub> deg(v) = 2|E|</div>
+            <p>
+              全頂点の次数（つながる辺の数）を合計すると辺数のちょうど2倍。連結グラフで一筆書きして元に戻れる（オイラー閉路）条件は「全頂点の次数が偶数」であることです。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>木 (Tree) と最小全域木 (MST)</h3>
+            <div class="formula-box">連結かつ閉路なし ⇔ |E| = |V| − 1</div>
+            <p>
+              木は最小限の辺で全頂点をつなぐ骨格構造です。光ファイバー敷設コストを最小にする「最小全域木」は、辺を安い順に閉路を避けて選ぶ<strong>クルスカル法</strong>で厳密に求まります。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>平面グラフと四色定理</h3>
+            <div class="formula-box">V − E + F = 2　｜　χ(G) ≤ 4</div>
+            <p>
+              辺を交差させずに描ける平面グラフではオイラーの多面体公式が成立し、どんな地図も4色以内で塗り分けられます（四色定理）。逆に K₅ や K₃,₃ を含むと平面には描けません。
+            </p>
+          </article>
+        </div>
+
+        <!-- Lab 6: Interactive Graph Algorithm Visualizer -->
+        <div class="panel" id="lab-graph">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験⑥：グラフアルゴリズム可視化ラボ</h3>
+              <p class="panel-sub">BFS・DFS・ダイクストラ最短経路・クルスカル最小全域木・グラフ彩色を1ステップずつ観察（頂点はドラッグ移動可能）</p>
+            </div>
+          </div>
+
+          <div class="control-bar">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-right:4px;">アルゴリズム：</span>
+            <div id="graph-algo-buttons" style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="pill-btn is-active" data-algo="dijkstra">ダイクストラ最短路</button>
+              <button type="button" class="pill-btn" data-algo="kruskal">クルスカル MST</button>
+              <button type="button" class="pill-btn" data-algo="bfs">幅優先探索 (BFS)</button>
+              <button type="button" class="pill-btn" data-algo="dfs">深さ優先探索 (DFS)</button>
+              <button type="button" class="pill-btn" data-algo="coloring">貪欲グラフ彩色</button>
+            </div>
+          </div>
+
+          <div class="control-bar">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-right:4px;">グラフ構造：</span>
+            <div id="graph-lab-presets" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+
+          <div class="graph-lab-grid">
+            <div class="canvas-frame graph-lab-canvas-wrap">
+              <canvas id="graph-lab-canvas" aria-label="グラフアルゴリズム可視化キャンバス"></canvas>
+            </div>
+
+            <div class="algo-log-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="tag tag-accent" id="graph-step-counter">STEP 1 / 1</span>
+                <span style="font-size:0.74rem;color:var(--text-muted);">頂点ドラッグ可</span>
+              </div>
+
+              <div class="algo-step-banner" id="graph-step-banner"></div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-primary btn-sm" id="graph-play-btn">▶ 自動再生</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="graph-prev-btn">← 戻る</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="graph-next-btn">次へ →</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="graph-reset-btn">最初へ</button>
+              </div>
+
+              <div class="algo-legend">
+                <span class="legend-swatch"><span class="legend-dot" style="background:var(--jade);"></span>確定 / 採用辺</span>
+                <span class="legend-swatch"><span class="legend-dot" style="background:var(--amber);"></span>探索候補 / 注目辺</span>
+                <span class="legend-swatch"><span class="legend-dot" style="background:var(--warm);"></span>最短経路 / 現在頂点</span>
+                <span class="legend-swatch"><span class="legend-dot" style="background:var(--danger);"></span>閉路でスキップ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05: NUMBER THEORY & CRYPTOGRAPHY
+         ==================================================================== -->
+    <section class="chapter" id="number-theory">
+      <div class="container stack-lg">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · NUMBER THEORY &amp; CRYPTOGRAPHY</p>
+          <h2 class="chapter-title">初等整数論と現代暗号：余りの世界がインターネットを守る</h2>
+          <p class="chapter-intro">
+            かつて「最も純粋で実用から遠い数学」と呼ばれた整数論は、20世紀後半に公開鍵暗号の誕生によって世界中の通信セキュリティを支える最重要インフラへ変貌しました。合同算術・互除法・素数から RSA 暗号の仕組みまでを実際に動かして確かめましょう。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="concept-card">
+            <h3>合同算術（時計の算数）</h3>
+            <div class="formula-box">a ≡ b (mod m) ⇔ m | (a − b)</div>
+            <p>
+              法 m で割った余りが等しい整数を同じ仲間とみなします。足し算・引き算・掛け算は余りをとってから計算しても一致するため、巨大なべき乗もオーバーフローせずに計算できます。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>フェルマーの小定理・オイラーの定理</h3>
+            <div class="formula-box">a<sup>φ(n)</sup> ≡ 1 (mod n)　(gcd(a, n) = 1)</div>
+            <p>
+              n と互いに素な数 a を φ(n) 乗すると mod n で必ず 1 に戻ります。特に素数 p では φ(p) = p−1 となり、a<sup>p−1</sup> ≡ 1 (mod p)。この性質こそが RSA の復号が元に戻る数学的保証です。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>RSA 公開鍵暗号の一方向性</h3>
+            <div class="formula-box">C = M<sup>e</sup> mod N　→　M = C<sup>d</sup> mod N</div>
+            <p>
+              2つの大きな素数 p, q を掛けて N = pq を作るのは一瞬ですが、N から p, q を復元（素因数分解）して秘密鍵 d = e<sup>−1</sup> mod φ(N) を暴くことは現実的な時間では不可能です。
+            </p>
+          </article>
+        </div>
+
+        <!-- Lab 7: Extended Euclidean Algorithm -->
+        <div class="panel" id="lab-euclid">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験⑦：拡張ユークリッド互除法 ＆ モジュラー逆元ステップ分解</h3>
+              <p class="panel-sub">最大公約数 gcd(a, b) とベズーの等式 ax + by = gcd(a, b)、法 b の逆元 a⁻¹ mod b を一発計算</p>
+            </div>
+          </div>
+
+          <div class="control-bar" id="euclid-presets">
+            <button type="button" class="pill-btn" data-pair="17,3120">RSA鍵例 (17, 3120)</button>
+            <button type="button" class="pill-btn" data-pair="252,105">gcd ≠ 1 の例 (252, 105)</button>
+            <button type="button" class="pill-btn" data-pair="34,21">フィボナッチ最悪例 (34, 21)</button>
+            <button type="button" class="pill-btn" data-pair="7,26">アフィン暗号 (7, 26)</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="control-group">
+              <label class="control-label" for="euclid-a">整数 a</label>
+              <input type="number" class="input-field mono" id="euclid-a" value="17" min="1" max="999999" />
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="euclid-b">整数 b（逆元の法 m）</label>
+              <input type="number" class="input-field mono" id="euclid-b" value="3120" min="1" max="999999" />
+            </div>
+          </div>
+
+          <div class="stat-strip" style="margin-bottom:16px;">
+            <div class="stat-tile">
+              <div class="stat-tile-label">最大公約数 gcd(a, b)</div>
+              <div class="stat-tile-value is-accent" id="euclid-gcd-val">1</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">ベズーの等式 ax + by = gcd</div>
+              <div class="stat-tile-value" style="font-size:0.88rem;" id="euclid-bezout-val"></div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">モジュラー逆元 a⁻¹ mod b</div>
+              <div class="stat-tile-value is-jade" style="font-size:0.9rem;" id="euclid-inv-val"></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>手順</th>
+                  <th>割り算の等式（a = q × b + r）</th>
+                  <th class="is-center">商 q</th>
+                  <th class="is-center">余り r</th>
+                </tr>
+              </thead>
+              <tbody id="euclid-steps-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lab 8: Mini RSA Simulator -->
+        <div class="panel" id="lab-rsa">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験⑧：ミニ RSA 公開鍵暗号シミュレーター</h3>
+              <p class="panel-sub">2つの素数 p, q から公開鍵 (e, N) と秘密鍵 (d, N) を生成し、英数字メッセージを実際に暗号化＆復号</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="control-group">
+              <label class="control-label" for="rsa-p-select">素数 p</label>
+              <select class="select-field mono" id="rsa-p-select">
+                <option value="13">13</option>
+                <option value="17" selected>17</option>
+                <option value="19">19</option>
+                <option value="23">23</option>
+                <option value="29">29</option>
+                <option value="31">31</option>
+                <option value="37">37</option>
+                <option value="53">53</option>
+                <option value="61">61</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="rsa-q-select">素数 q（p ≠ q）</label>
+              <select class="select-field mono" id="rsa-q-select">
+                <option value="13">13</option>
+                <option value="17">17</option>
+                <option value="19">19</option>
+                <option value="23" selected>23</option>
+                <option value="29">29</option>
+                <option value="31">31</option>
+                <option value="41">41</option>
+                <option value="59">59</option>
+                <option value="67">67</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="rsa-msg-input">平文（半角英数字・最大12文字）</label>
+              <input type="text" class="input-field mono" id="rsa-msg-input" value="DISCRETE" maxlength="12" autocomplete="off" />
+            </div>
+          </div>
+
+          <p class="logic-error" style="margin-top:8px;" id="rsa-error"></p>
+          <div class="stat-strip" id="rsa-keys-display"></div>
+
+          <div class="rsa-flow">
+            <div class="rsa-step-box">
+              <div class="rsa-step-label">1. 平文 → ASCII数値 M</div>
+              <div class="rsa-step-data" id="rsa-plain-codes"></div>
+            </div>
+            <div class="rsa-step-box">
+              <div class="rsa-step-label">2. 公開鍵で暗号化 C = Mᵉ mod N</div>
+              <div class="rsa-step-data" id="rsa-cipher-codes"></div>
+            </div>
+            <div class="rsa-step-box">
+              <div class="rsa-step-label">3. 秘密鍵で復号 M = Cᵈ mod N</div>
+              <div class="rsa-step-data" id="rsa-decrypted-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06: AUTOMATA, FORMAL LANGUAGES & COMPLEXITY
+         ==================================================================== -->
+    <section class="chapter alt-band" id="automata">
+      <div class="container stack-lg">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · AUTOMATA, LANGUAGES &amp; COMPLEXITY</p>
+          <h2 class="chapter-title">有限オートマトンと計算量理論：「何が、どれほど速く計算できるか」</h2>
+          <p class="chapter-intro">
+            離散数学はそのまま計算機科学の心臓部へと直結します。たった数個の状態遷移だけで言語を判定する<strong>有限オートマトン</strong>から、どんなスーパーコンピュータでも絶対に解けない<strong>停止性問題</strong>、そして効率の限界を測る<strong>計算量クラス P vs NP</strong> までを一望しましょう。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="concept-card">
+            <h3>チョムスキー階層</h3>
+            <div class="formula-box">正規 ⊂ 文脈自由 ⊂ 文脈依存 ⊂ 帰納的可算</div>
+            <p>
+              正規言語は有限オートマトン（正規表現）、文脈自由言語はスタック付きのプッシュダウンオートマトン（構文解析）、最上位はチューリングマシンに対応します。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>停止性問題の決定不能性</h3>
+            <div class="formula-box">任意の (プログラム, 入力) が止まるか判定不能</div>
+            <p>
+              アラン・チューリングは「任意のプログラムが無限ループするか事前に見抜く万能チェッカー」が存在すると仮定すると自己言及の矛盾が起きることを証明しました（対角線論法の応用）。
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>P vs NP 問題</h3>
+            <div class="formula-box">解を見つける難しさ (P) ＝ 解を検算する容易さ (NP) か？</div>
+            <p>
+              数独や巡回セールスマン問題は「答えを提示されれば正しいか一瞬で検算できる (NP)」のに、答えを自力で見つける高速な多項式時間アルゴリズムは見つかっていません。
+            </p>
+          </article>
+        </div>
+
+        <!-- Lab 9: DFA Simulator -->
+        <div class="panel" id="lab-dfa">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験⑨：DFA（決定性有限オートマトン）シミュレーター</h3>
+              <p class="panel-sub">二重円が「受理状態」。ビット列（0 / 1）を1文字ずつ読み込んで状態遷移する様子を観察</p>
+            </div>
+          </div>
+
+          <div class="control-bar" id="dfa-machine-presets"></div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:14px;" id="dfa-machine-desc"></p>
+
+          <div class="control-bar">
+            <label for="dfa-bit-input" style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">入力ビット列：</label>
+            <input
+              type="text"
+              class="input-field mono"
+              id="dfa-bit-input"
+              value="1001"
+              maxlength="16"
+              style="max-width:210px;"
+              placeholder="0 と 1 で入力"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-primary btn-sm" id="dfa-play-btn">▶ 自動実行</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="dfa-step-btn">1文字進む →</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="dfa-reset-btn">リセット</button>
+          </div>
+
+          <div class="dfa-tape" id="dfa-tape" aria-label="入力テープ"></div>
+
+          <div class="canvas-frame" style="height:260px;">
+            <canvas id="dfa-canvas" aria-label="DFA状態遷移図"></canvas>
+          </div>
+
+          <div style="margin-top:12px;font-size:0.9rem;" id="dfa-verdict"></div>
+        </div>
+
+        <!-- Lab 10: Complexity Order Growth -->
+        <div class="panel" id="lab-complexity">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">動く実験⑩：計算量オーダー成長 ＆ CPU所要時間比較</h3>
+              <p class="panel-sub">入力サイズ n を少し増やすだけで、多項式時間 O(n²) と指数時間 O(2ⁿ) がどれほど引き離されるか体感</p>
+            </div>
+            <div style="min-width:220px;">
+              <div class="control-label">
+                <span>入力サイズ n</span>
+                <span class="mono" id="complexity-n-val">n = 28</span>
+              </div>
+              <input type="range" class="range-field" id="complexity-n-range" min="4" max="50" value="28" />
+            </div>
+          </div>
+
+          <div class="canvas-frame" style="height:250px;margin-bottom:16px;">
+            <canvas id="complexity-canvas" aria-label="計算量オーダーの対数成長グラフ"></canvas>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>オーダー</th>
+                  <th>呼び方</th>
+                  <th>概算演算回数</th>
+                  <th>10⁹回/秒 CPU での時間</th>
+                  <th>代表的なアルゴリズム</th>
+                </tr>
+              </thead>
+              <tbody id="complexity-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 07: QUIZ & GLOSSARY
+         ==================================================================== -->
+    <section class="chapter" id="quiz-glossary">
+      <div class="container stack-lg">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 07 · PRACTICE QUIZ &amp; GLOSSARY</p>
+          <h2 class="chapter-title">離散数学 理解度クイズ ＆ 用語ミニ辞典</h2>
+          <p class="chapter-intro">
+            全6章の核心を問う厳選12問の4択クイズで理解をチェックし、36語のリファレンス辞典で必要な用語をいつでも振り返れます。
+          </p>
+        </div>
+
+        <!-- Quiz -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">離散数学 理解度チェッククイズ（全12問）</h3>
+              <p class="panel-sub">回答ごとに詳しい解説を表示します</p>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+
+        <!-- Glossary -->
+        <div class="panel" id="glossary-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">離散数学 用語ミニ辞典（全36語）</h3>
+              <p class="panel-sub" id="glossary-count-label">36 / 36 語を表示中</p>
+            </div>
+            <div style="min-width:250px;">
+              <label class="sr-only" for="glossary-filter-input">用語を検索</label>
+              <input
+                type="search"
+                class="input-field"
+                id="glossary-filter-input"
+                placeholder="用語を検索（例：対偶、オイラー、RSA、NP…）"
+              />
+            </div>
+          </div>
+
+          <div class="control-bar" id="glossary-cat-filters"></div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-main">
+            <img src="./assets/hisator-logo.png" width="44" height="44" alt="HisatorNotebook アイコン" decoding="async" />
+            <div>
+              <div class="sponsor-compact-title">
+                <span>HisatorNotebook — マップもノートもPDFも動画も 1 つに</span>
+                <span class="sponsor-pr-badge">PR · 広告</span>
+              </div>
+              <p class="sponsor-compact-text">
+                数式ノート・PDF書込・4画面分割・AI試験対策をWindows / Androidで快適に。思考の整理を加速するオールインワン・ノートアプリ。
+              </p>
+            </div>
+          </div>
+          <a
+            class="btn btn-secondary btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com へ ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer with Visitor Counter -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">離散数学アトラス</span>
+              <span class="brand-sub">Discrete Math Atlas</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            命題論理・集合・数え上げ・グラフ理論・整数論と暗号・オートマトンと計算量まで、離散数学の本質を動く実験と丁寧な解説でまとめた無料学習Webサイトです。
+          </p>
+        </div>
+
+        <!-- Visitor Counter Panel -->
+        <div class="visitor-counter-panel" aria-label="来客数カウンター">
+          <div class="vc-box">
+            <span class="vc-box-label">
+              <span class="vc-live-dot" id="vc-status-dot" aria-hidden="true"></span>
+              累計来客数
+            </span>
+            <span class="vc-box-num mono" id="footer-visitor-count">---</span>
+            <span class="vc-box-sub" id="vc-status-note">リアルタイム集計中</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">本日の来客数 (JST)</span>
+            <span class="vc-box-num mono" id="today-visitor-count">---</span>
+            <span class="vc-box-sub">日本時間 0時リセット</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">あなたの訪問回数</span>
+            <span class="vc-box-num mono" id="personal-visit-count">1</span>
+            <span class="vc-box-sub">このブラウザでの記録</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 離散数学アトラス (Discrete Math Atlas). All rights reserved.</span>
+        <div class="footer-links">
+          <a
+            class="footer-ad-link"
+            id="footer-ad-link"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <img src="./assets/hisator-logo.png" width="18" height="18" alt="" decoding="async" />
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem;padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/discrete-math" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="search-modal">
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label class="sr-only" for="global-search-input" id="search-modal-label">サイト内を検索</label>
+        <input
+          type="text"
+          id="global-search-input"
+          placeholder="章・実験室・用語を検索（例：真理値表、ダイクストラ、RSA、同値関係…）"
+          autocomplete="off"
+        />
+        <button type="button" class="icon-btn" id="close-search-btn" style="height:28px;padding:0 8px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-top" id="back-to-top-btn" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./data.js"></script>
+  <script src="./visuals.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
