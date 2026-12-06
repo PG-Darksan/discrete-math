@@ -179,7 +179,7 @@ window.DISCRETE_MATH_DATA = (function () {
       name: "背理法",
       en: "Proof by Contradiction",
       schema: "P ∧ ¬Q ⇒ 矛盾 ⊥",
-      desc: "命題が偽だと仮定して論理的矛盾を導く。「存在しない」「無理数である」「無限個ある」の証明に最適。",
+      desc: "命題が偽だと仮定して論理的矛盾を導く。「存在しない」「無理数である」「無限個ある」の証明に向く。",
       example: "√2 の無理数性（既約分数と仮定すると分子・分母とも偶数になり矛盾）、素数の無限性。"
     },
     {
@@ -641,7 +641,7 @@ window.DISCRETE_MATH_DATA = (function () {
 
     // 数論・暗号 (6)
     { cat: "数論・暗号", term: "合同算術 (mod)", en: "Modular Arithmetic", def: "整数を法 m で割った余りが等しいことを a ≡ b (mod m) と書く体系。時計の計算や暗号・ハッシュの基礎。" },
-    { cat: "数論・暗号", term: "拡張ユークリッド互除法", en: "Extended Euclidean Algorithm", def: "最大公約数 gcd(a, b) と同時に ax + by = gcd(a, b) を満たす整数 x, y を高速に求めるアルゴリズム。モジュラー逆元の計算に必須。" },
+    { cat: "数論・暗号", term: "拡張ユークリッド互除法", en: "Extended Euclidean Algorithm", def: "最大公約数 gcd(a, b) と同時に ax + by = gcd(a, b) を満たす整数 x, y を高速に求めるアルゴリズム。モジュラー逆元の計算に使う。" },
     { cat: "数論・暗号", term: "フェルマーの小定理", en: "Fermat's Little Theorem", def: "素数 p と p で割り切れない整数 a に対し aᵖ⁻¹ ≡ 1 (mod p)。素数判定やべき剰余計算の高速化に使われる。" },
     { cat: "数論・暗号", term: "オイラーの φ 関数", en: "Euler's Totient Function φ(n)", def: "1 から n までの整数のうち n と互いに素な数の個数。異なる素数 p, q なら φ(pq) = (p−1)(q−1) となり RSA 暗号の鍵生成に使われる。" },
     { cat: "数論・暗号", term: "中国剰余定理 (CRT)", en: "Chinese Remainder Theorem", def: "互いに素な法 m₁, m₂, … に対する連立合同式が、積 M = m₁m₂… を法として一意な解を持つことを保証する定理。" },
