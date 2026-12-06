@@ -354,14 +354,14 @@
         i++;
         continue;
       }
-      throw new Error(`未対応の文字「${ch}」が含まれています。`);
+      throw new Error(`未対応の文字「${ch}」が含まれている`);
     }
     return tokens;
   }
 
   function parseLogicExpr(input) {
     const tokens = tokenizeLogic(input);
-    if (!tokens.length) throw new Error("論理式を入力してください。");
+    if (!tokens.length) throw new Error("論理式を入力");
     let pos = 0;
     const vars = new Set();
 
@@ -429,11 +429,11 @@
         return { op: "NOT", arg: parseUnary() };
       }
       const tok = peek();
-      if (!tok) throw new Error("式の途中で入力が終了しました。");
+      if (!tok) throw new Error("式の途中で入力が終了した");
       if (tok.type === "LP") {
         consume();
         const inner = parseIff();
-        if (!peek() || peek().type !== "RP") throw new Error("閉じ括弧「)」が不足しています。");
+        if (!peek() || peek().type !== "RP") throw new Error("閉じ括弧「)」が不足している");
         consume();
         return inner;
       }
@@ -446,13 +446,13 @@
         consume();
         return { op: "CONST", val: tok.val };
       }
-      throw new Error("構文エラー：演算子や変数の並びを確認してください。");
+      throw new Error("構文エラー：演算子や変数の並びを確認");
     }
 
     const ast = parseIff();
-    if (pos < tokens.length) throw new Error("余分なトークンが残っています。");
+    if (pos < tokens.length) throw new Error("余分なトークンが残っている");
     const varList = Array.from(vars).sort();
-    if (varList.length > 4) throw new Error("変数は4種類以内（最大16行）にしてください。");
+    if (varList.length > 4) throw new Error("変数は4種類以内（最大16行）");
     return { ast, vars: varList };
   }
 
@@ -661,7 +661,7 @@
                 : sortedBits.map((b) => bitToTerm[b]).join(" ∪ ");
           }
           if (vennDescEl) {
-            vennDescEl.textContent = "領域を直接クリックしてカスタム集合を構成中。プリセットに戻すと代表的な集合法則を確認できます。";
+            vennDescEl.textContent = "領域を直接クリックしてカスタム集合を構成中。プリセットに戻すと代表的な集合法則を確認できる。";
           }
         }
       }
@@ -1028,15 +1028,15 @@
           if (modVal === -1) {
             infoEl.innerHTML = `浅い斜め和（対角 #${fibDiagIndex + 1}）：ハイライトされた二項係数の和 = <strong>${fibSum.toString()}</strong>（フィボナッチ数列 F<sub>${fibDiagIndex + 1}</sub>！）`;
           } else if (modVal === 2) {
-            infoEl.innerHTML = `<strong>Mod 2（奇数を着色）：</strong>段数を 12〜16 に増やすと、有名なフラクタル図形<strong>「シェルピンスキーの三角形」</strong>が浮かび上がります！選択中：C(${selected.n}, ${selected.k}) = ${val} ≡ ${val % 2n} (mod 2)`;
+            infoEl.innerHTML = `<strong>Mod 2（奇数を着色）：</strong>段数を 12〜16 に増やすと、有名なフラクタル図形<strong>「シェルピンスキーの三角形」</strong>が浮かび上がる！選択中：C(${selected.n}, ${selected.k}) = ${val} ≡ ${val % 2n} (mod 2)`;
           } else if (modVal > 2) {
-            infoEl.innerHTML = `<strong>Mod ${modVal}：</strong>素数法 p で剰余を取ると、リュカの定理により自己相似フラクタル構造が現れます。選択中：C(${selected.n}, ${selected.k}) = ${val} ≡ ${val % BigInt(modVal)} (mod ${modVal})`;
+            infoEl.innerHTML = `<strong>Mod ${modVal}：</strong>素数法 p で剰余を取ると、リュカの定理により自己相似フラクタル構造が現れる。選択中：C(${selected.n}, ${selected.k}) = ${val} ≡ ${val % BigInt(modVal)} (mod ${modVal})`;
           } else if (selected.n > 0 && selected.k > 0 && selected.k < selected.n) {
             const p1 = tri[selected.n - 1][selected.k - 1];
             const p2 = tri[selected.n - 1][selected.k];
             infoEl.innerHTML = `選択中：<strong>C(${selected.n}, ${selected.k}) = ${val}</strong>　｜　パスカルの恒等式：C(${selected.n - 1}, ${selected.k - 1}) + C(${selected.n - 1}, ${selected.k}) = <strong>${p1} + ${p2} = ${val}</strong>`;
           } else {
-            infoEl.innerHTML = `選択中：<strong>C(${selected.n}, ${selected.k}) = ${val}</strong>（両端は常に 1）。内側のセルをクリックすると親2セルとの和が確認できます。`;
+            infoEl.innerHTML = `選択中：<strong>C(${selected.n}, ${selected.k}) = ${val}</strong>（両端は常に 1）。内側のセルをクリックすると親2セルとの和が確認できる。`;
           }
         }
       }
@@ -1168,13 +1168,13 @@
       const dists = { [start]: 0 };
       const activeEdges = new Set();
 
-      snap(`BFS 開始：始点 ${labelOf(start)} を距離 0 でキューへ追加します。`, {
+      snap(`BFS 開始：始点 ${labelOf(start)} を距離 0 でキューへ追加する`, {
         visited, frontier: new Set(queue), dists, currentNode: start
       });
 
       while (queue.length) {
         const u = queue.shift();
-        snap(`キューの先頭 ${labelOf(u)}（距離 ${dists[u]}）を取り出し、隣接頂点を調べます。`, {
+        snap(`キューの先頭 ${labelOf(u)}（距離 ${dists[u]}）を取り出し、隣接頂点を調べる`, {
           visited, frontier: new Set(queue), activeEdges, dists, currentNode: u
         });
         for (const { to } of adj[u]) {
@@ -1189,7 +1189,7 @@
           }
         }
       }
-      snap(`BFS 完了：始点 ${labelOf(start)} から到達可能な全 ${visited.size} 頂点への最小ホップ数が確定しました。`, {
+      snap(`BFS 完了：始点 ${labelOf(start)} から到達可能な全 ${visited.size} 頂点への最小ホップ数が確定した`, {
         visited, activeEdges, dists
       });
       return steps;
@@ -1201,24 +1201,24 @@
       const activeEdges = new Set();
       const order = [];
 
-      snap(`DFS 開始：始点 ${labelOf(start)} から行けるところまで深く潜ります。`, {
+      snap(`DFS 開始：始点 ${labelOf(start)} から行けるところまで深く潜る`, {
         currentNode: start
       });
 
       function dfs(u) {
         visited.add(u);
         order.push(labelOf(u));
-        snap(`頂点 ${labelOf(u)} に到達（訪問順 #${order.length}）。隣接する未訪問頂点を探します。`, {
+        snap(`頂点 ${labelOf(u)} に到達（訪問順 #${order.length}）。隣接する未訪問頂点を探す。`, {
           visited, activeEdges, currentNode: u
         });
         for (const { to } of adj[u]) {
           if (!visited.has(to)) {
             activeEdges.add(edgeKey(u, to));
-            snap(`辺 (${labelOf(u)}, ${labelOf(to)}) を辿って ${labelOf(to)} へ深く進みます。`, {
+            snap(`辺 (${labelOf(u)}, ${labelOf(to)}) を辿って ${labelOf(to)} へ深く進む`, {
               visited, activeEdges, currentNode: to, currentEdge: edgeKey(u, to)
             });
             dfs(to);
-            snap(`${labelOf(to)} の探索を終え、${labelOf(u)} へバックトラックします。`, {
+            snap(`${labelOf(to)} の探索を終え、${labelOf(u)} へバックトラックする`, {
               visited, activeEdges, currentNode: u
             });
           }
@@ -1241,7 +1241,7 @@
       const frontier = new Set([start]);
       const activeEdges = new Set();
 
-      snap(`ダイクストラ法開始：始点 ${labelOf(start)} の距離を 0、他を ∞ に初期化します（目標：${labelOf(target)}）。`, {
+      snap(`ダイクストラ法開始：始点 ${labelOf(start)} の距離を 0、他を ∞ に初期化する（目標：${labelOf(target)}）`, {
         visited, frontier, dists, currentNode: start
       });
 
@@ -1259,7 +1259,7 @@
         frontier.delete(u);
         if (prev[u] !== undefined) activeEdges.add(edgeKey(prev[u], u));
 
-        snap(`未確定の中で最小距離の頂点 ${labelOf(u)}（d = ${dists[u]}）を確定します。`, {
+        snap(`未確定の中で最小距離の頂点 ${labelOf(u)}（d = ${dists[u]}）を確定する`, {
           visited, frontier, activeEdges, dists, currentNode: u
         });
 
@@ -1292,8 +1292,8 @@
 
       snap(
         dists[target] < Infinity
-          ? `完了！最短経路 ${pathList.join(" → ")}（総コスト = ${dists[target]}）が確定しました。`
-          : `頂点 ${labelOf(target)} へは到達できませんでした。`,
+          ? `完了！最短経路 ${pathList.join(" → ")}（総コスト = ${dists[target]}）が確定した`
+          : `頂点 ${labelOf(target)} へは到達できなかった`,
         { visited, activeEdges, pathNodes, pathEdges, dists }
       );
       return steps;
@@ -1308,7 +1308,7 @@
       const visited = new Set();
       let totalWeight = 0;
 
-      snap(`クルスカル法開始：全 ${sorted.length} 本の辺を重みの小さい順に並べ、閉路を作らない辺を採用します。`, {});
+      snap(`クルスカル法開始：全 ${sorted.length} 本の辺を重みの小さい順に並べ、閉路を作らない辺を採用する`, {});
 
       for (const e of sorted) {
         const ek = edgeKey(e.u, e.v);
@@ -1326,7 +1326,7 @@
           if (activeEdges.size === n - 1) break;
         } else {
           rejectedEdges.add(ek);
-          snap(`辺 (${labelOf(e.u)}, ${labelOf(e.v)}) 重み ${e.w} はスキップ：既に連結であり閉路（サイクル）を形成します。`, {
+          snap(`辺 (${labelOf(e.u)}, ${labelOf(e.v)}) 重み ${e.w} はスキップ：既に連結であり閉路（サイクル）を形成する`, {
             visited, activeEdges, rejectedEdges, currentEdge: ek
           });
         }
@@ -1339,7 +1339,7 @@
 
     if (algoId === "coloring") {
       const colors = {};
-      snap(`貪欲グラフ彩色開始：隣接する頂点が同じ色にならないよう、最小の色番号から割り当てます。`, { colors });
+      snap(`貪欲グラフ彩色開始：隣接する頂点が同じ色にならないよう、最小の色番号から割り当てる`, { colors });
       let maxColor = 0;
       for (let u = 0; u < n; u++) {
         const used = new Set();
@@ -1354,7 +1354,7 @@
           colors, currentNode: u
         });
       }
-      snap(`グラフ彩色完了！合計 ${maxColor + 1} 色で隣接頂点の衝突ゼロを達成しました。`, { colors });
+      snap(`グラフ彩色完了！合計 ${maxColor + 1} 色で隣接頂点の衝突ゼロを達成した`, { colors });
       return steps;
     }
 
@@ -1647,13 +1647,13 @@
       const q = Number(qSel.value);
 
       if (!isPrime(p) || !isPrime(q) || p === q) {
-        if (rsaError) rsaError.textContent = "p と q には互いに異なる素数を選んでください。";
+        if (rsaError) rsaError.textContent = "p と q には互いに異なる素数を選ぶ";
         return;
       }
       const N = p * q;
       const phi = (p - 1) * (q - 1);
       if (N <= 127) {
-        if (rsaError) rsaError.textContent = `積 N = ${N} が小さいため ASCII 文字を区別できません（N > 127 になる組を選んでください）。`;
+        if (rsaError) rsaError.textContent = `積 N = ${N} が小さいため ASCII 文字を区別できない（N > 127 になる組を選ぶ）`;
         return;
       }
       if (rsaError) rsaError.textContent = "";
@@ -1934,7 +1934,7 @@
                 <h3 style="font-size:1.55rem;margin-bottom:8px;">${score} / ${total} 問正解（${pct}%）</h3>
                 <p style="font-size:1rem;font-weight:700;color:var(--warm);margin-bottom:14px;">称号：${rank}</p>
                 <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:18px;">
-                  間違えた分野の動く実験室へ戻って手を動かすと、さらに記憶が定着します。
+                  間違えた分野の動く実験室へ戻って手を動かすと、さらに記憶が定着する。
                 </p>
                 <button type="button" class="btn btn-primary" id="quiz-restart-btn">もう一度最初から挑戦する</button>
               </div>
@@ -2051,7 +2051,7 @@
         if (countLabel) countLabel.textContent = `${filtered.length} / ${DATA.GLOSSARY.length} 語を表示中`;
 
         if (!filtered.length) {
-          grid.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">該当する用語が見つかりませんでした。</p>`;
+          grid.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">該当する用語なし</p>`;
           return;
         }
 
@@ -2117,7 +2117,7 @@
         : DATA.SEARCH_SECTIONS;
 
       if (!hits.length) {
-        resultsWrap.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.88rem;">一致する項目がありません。</div>`;
+        resultsWrap.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.88rem;">一致する項目なし</div>`;
         return;
       }
 
