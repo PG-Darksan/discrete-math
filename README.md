@@ -2,7 +2,7 @@
 
 論理・集合・二項関係・組み合わせ論・グラフ理論・初等整数論と暗号・有限オートマトンと計算量まで、離散数学の全体系を **10種類のインタラクティブ実験室** と **12問のクイズ・36語の用語辞典** で体系的に学べる無料解説 Web サイトです。
 
-- **公開サイト (GitHub Pages)**: https://pg-darksan.github.io/discrete-math/
+- **公開サイト (GitHub Pages)**: https://discrete-math.hisator-notebook.com/
 - **スポンサー / 関連アプリ**: [HisatorNotebook](https://hisator-notebook.com/)
 
 ## 主な収録コンテンツと動く実験室
